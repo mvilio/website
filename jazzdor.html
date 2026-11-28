@@ -54,7 +54,8 @@
     .davidson-intro-body p { font-size: 18px; line-height: 1.65; color: var(--color-text); margin: 0 0 18px; max-width: 62ch; }
     .davidson-intro-body p:last-child { margin-bottom: 0; }
     .davidson-video-full { padding-bottom: 64px; }
-    .davidson-video-full .case-video { max-width: none; aspect-ratio: auto; border-radius: 24px; pointer-events: none; }
+    .davidson-video-full .case-video { max-width: none; aspect-ratio: auto; border-radius: 24px; }
+    .video-caption { font-size: 20px; color: var(--color-text-secondary); margin-top: 12px; }
     .davidson-page .sitemap-item h3 { font-size: 20px; }
     .davidson-page .sitemap-item p { font-size: 20px; }
   </style>
@@ -121,9 +122,10 @@
 
     <!-- Walkthrough video: the microsite in motion. Autoplays and loops, no controls, like a moving image. -->
     <section class="davidson-video-full container reveal-fade">
-      <video class="case-video" id="jazzdorVideo" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="images/jazzdor.png" oncontextmenu="return false">
+      <video class="case-video" id="jazzdorVideo" controls autoplay muted loop playsinline preload="auto" poster="images/jazzdor.png">
         <source src="images/Jazz.mp4" type="video/mp4">
       </video>
+      <p class="video-caption">Video walkthrough</p>
     </section>
 
     <section class="case-section container reveal-fade">
@@ -132,7 +134,7 @@
           <h2>Bold, but easy to use</h2>
         </div>
         <div class="davidson-intro-body">
-          <p>Balancing a bold, expressive visual identity with clear information hierarchy and accessible interaction patterns for a diverse audience — that was the problem to solve.</p>
+          <p>Balancing a bold, expressive visual identity with clear information hierarchy and accessible interaction patterns for a diverse audience. That was the problem to solve.</p>
           <p>The result is a visually expressive yet structured microsite that keeps Jazzdor&rsquo;s energy intact while staying clear, accessible, and easy to use across content-heavy pages.</p>
         </div>
       </div>
@@ -144,12 +146,7 @@
           <h2>What I worked on</h2>
         </div>
         <div class="davidson-intro-body">
-          <ul class="case-list">
-            <li><strong>Research:</strong> Studied audience behaviour and accessibility needs across festival microsites.</li>
-            <li><strong>Information architecture:</strong> Mapped how users browse lineups, schedules, and tickets.</li>
-            <li><strong>Interaction design:</strong> Built the navigation and hierarchy that keep bold visuals legible.</li>
-            <li><strong>Accessibility:</strong> Checked readability and contrast across expressive layouts.</li>
-          </ul>
+          <p>I started by studying audience behaviour and accessibility needs across festival microsites. I mapped how users browse lineups, schedules, and tickets, then built the navigation and hierarchy that keep bold visuals legible. I checked readability and contrast across expressive layouts as I went, so the design stayed accessible without losing its energy.</p>
         </div>
       </div>
     </section>
@@ -161,24 +158,14 @@
     <section class="case-section container reveal-fade">
       <h2>Start with how people actually use it</h2>
       <p class="lede">Rather than start with visuals, I looked at how people actually use festival websites, and where accessibility tends to break down in expressive designs.</p>
-      <p><strong style="color: var(--color-text);">The research showed:</strong></p>
-      <ul class="case-list">
-        <li>Users often feel overwhelmed by dense layouts and experimental visuals.</li>
-        <li>Key information like showtimes and ticketing is frequently buried.</li>
-        <li>Expressive typography and motion can hurt readability without structure.</li>
-        <li>Users respond best to modular layouts with clear hierarchy.</li>
-      </ul>
+      <p>The research showed that users often feel overwhelmed by dense layouts and experimental visuals, and key information like showtimes and ticketing is frequently buried. Expressive typography and motion can hurt readability without structure, but users respond best to modular layouts with clear hierarchy.</p>
       <p style="margin-top: 24px;">These findings shaped the microsite&rsquo;s layout, navigation, and interaction design.</p>
     </section>
 
     <section class="case-section container reveal-fade">
       <h2>The question we kept asking</h2>
       <p class="lede">How might we express Jazzdor&rsquo;s bold visual identity while keeping the experience clear, accessible, and easy to navigate?</p>
-      <ul class="case-list">
-        <li><strong>Express the identity:</strong> Translate Jazzdor&rsquo;s improvisational energy into digital form through bold typography, colour, and layout.</li>
-        <li><strong>Maintain clarity:</strong> Let users quickly find artists, locations, showtimes, and tickets despite expressive visuals.</li>
-        <li><strong>Support accessibility:</strong> Preserve readability through contrast, spacing, and type scale, and reduce visual overload with structured layouts.</li>
-      </ul>
+      <p>The work had to do three things at once. It had to express the identity, translating Jazzdor&rsquo;s improvisational energy into digital form through bold typography, colour, and layout. It had to maintain clarity, so users could quickly find artists, locations, showtimes, and tickets despite expressive visuals. And it had to support accessibility, preserving readability through contrast, spacing, and type scale, and reducing visual overload with structured layouts.</p>
     </section>
 
     <section class="case-section container reveal-fade">
@@ -295,12 +282,7 @@
 
     <section class="case-section container reveal-fade">
       <h2>What I took with me</h2>
-      <ul class="case-list">
-        <li><strong>Structuring expressive design:</strong> Used hierarchy and grids to keep bold visuals legible.</li>
-        <li><strong>Parallel process:</strong> Designed visual identity and UX together, not in sequence.</li>
-        <li><strong>Accessibility in bold interfaces:</strong> Maintained readability without dulling the festival&rsquo;s energy.</li>
-        <li><strong>Multiple entry points:</strong> Supported different user browsing behaviours throughout the site.</li>
-      </ul>
+      <p>I learned to structure expressive design, using hierarchy and grids to keep bold visuals legible. I designed visual identity and UX together, not in sequence, and I maintained readability without dulling the festival&rsquo;s energy. I also supported different user browsing behaviours throughout the site, with multiple entry points for how people explore.</p>
     </section>
 
     <div class="container reveal-fade" style="padding-bottom: 24px;">
