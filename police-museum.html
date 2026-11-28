@@ -3,17 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adaptive Mode — Vancouver Police Museum &amp; Archives — Markus Vilio</title>
+  <title>Adaptive Mode - Vancouver Police Museum &amp; Archives - Markus Vilio</title>
   <meta name="description" content="Adaptive Mode: a guided, accessible experience designed with the Vancouver Police Museum, built on WCAG and POUR principles.">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="alternate icon" href="images/favicon.ico">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Davidson-format layout for this case page. */
+    .davidson-page main { padding-top: 0; }
+    .davidson-hero {
+      background-color: #000;
+      min-height: 82vh;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+    .davidson-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
+    }
+    @media (max-width: 768px) { .davidson-hero { min-height: 55vh; } }
+    .site-header.is-over-dark .logo,
+    .site-header.is-over-dark .nav-link { color: #fff; transition: color 0.3s ease; }
+    .site-header.is-over-dark .nav-toggle span { background: #fff; }
+    .site-header .logo, .site-header .nav-link { transition: color 0.3s ease; }
+    .davidson-intro { border-top: none; padding-top: 64px; }
+    .davidson-intro-grid { display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; gap: 64px; align-items: start; }
+    @media (max-width: 768px) { .davidson-intro-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .davidson-intro-title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 28px; }
+    .davidson-intro-credit { margin-bottom: 28px; }
+    .davidson-intro-credit:last-child { margin-bottom: 0; }
+    .davidson-intro-credit .label { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .davidson-intro-credit .value { font-size: 16px; color: var(--color-text-secondary); }
+    .davidson-page .case-section { border-top: none; }
+    .davidson-page .case-section h2 { font-size: 20px; font-weight: 400; }
+    .davidson-page .case-section > p { font-size: 20px; }
+    .davidson-page .case-section .lede { font-size: 20px; }
+    .davidson-page .davidson-intro-body p { font-size: 20px; }
+    .davidson-page .case-list li { font-size: 20px; }
+    /* All page text one size (20px): intro title, Timeline, Team, section text. */
+    .davidson-page .davidson-intro-title,
+    .davidson-page .davidson-intro-credit .label,
+    .davidson-page .davidson-intro-credit .value { font-size: 20px; }
+    .davidson-intro-body p { font-size: 18px; line-height: 1.65; color: var(--color-text); margin: 0 0 18px; max-width: 62ch; }
+    .davidson-intro-body p:last-child { margin-bottom: 0; }
+    .davidson-video-full { padding-bottom: 64px; }
+    .davidson-video-full .case-video { max-width: none; aspect-ratio: auto; border-radius: 24px; pointer-events: none; }
+    .davidson-page .case-media-block figcaption { font-size: 20px; }
+  </style>
 </head>
-<body>
+<body class="davidson-page">
 
-  <!-- Header -->
-  <header class="site-header">
+  <!-- Header: starts white over the dark logo hero; the script below switches it back once you scroll past. -->
+  <header class="site-header is-over-dark">
     <div class="container header-inner">
       <a href="index.html" class="logo">Markus Vilio</a>
 
@@ -44,55 +92,67 @@
   </div>
 
   <main>
-    <section class="case-hero container reveal-fade">
-      <a href="index.html#work" class="back-link">&larr; Back to work</a>
+    <!-- Hero: Vancouver Police Museum logo on black, full-bleed, with a thin white line at the bottom as a scroll cue. -->
+    <section class="davidson-hero reveal-fade" id="policeHero" aria-label="Vancouver Police Museum and Archives">
+      <img src="images/police-museum-hero.jpg" alt="Vancouver Police Museum and Archives logo on a black background">
+    </section>
 
-      <h1>Adaptive Mode</h1>
-      <p class="case-subtitle">Interactive experience designed with the Vancouver Police Museum.</p>
-
-      <div class="case-meta">
-        <div class="case-meta-item">
-          <div class="label">Timeline</div>
-          <div class="value">3 months, 2025</div>
+    <!-- Intro, two-column: title, timeline, and team on the left, longer intro on the right. -->
+    <section class="case-section container reveal-fade davidson-intro">
+      <div class="davidson-intro-grid">
+        <div>
+          <h1 class="davidson-intro-title">Adaptive Mode</h1>
+          <div class="davidson-intro-credit">
+            <div class="label">Timeline</div>
+            <div class="value">3 months, 2025</div>
+          </div>
+          <div class="davidson-intro-credit">
+            <div class="label">Team</div>
+            <div class="value">Isabel Garcia | Anaka Leong<br>Wei Ong | Elina Kasnitskaia | Vithun Geetha</div>
+          </div>
         </div>
-        <div class="case-meta-item">
-          <div class="label">Team</div>
-          <div class="value">Isabel Garcia | Anaka Leong<br>Wei Ong | Elina Kasnitskaia | Vithun Geetha</div>
+
+        <div class="davidson-intro-body">
+          <p>The Vancouver Police Museum&rsquo;s static exhibits made it hard for visitors with different backgrounds and accessibility needs to stay engaged. I led the UX process, from research through prototyping, to design Adaptive Mode: a guided, accessible experience built with museum stakeholders and ready for implementation once the museum&rsquo;s nonprofit budget allows.</p>
         </div>
       </div>
     </section>
 
-    <!-- Primary visual: walkthrough video, once VAN.mp4 is added to /images -->
-    <section class="container reveal-fade" style="padding-bottom: 64px;">
-      <video class="case-video" id="policeVideo" autoplay playsinline disablepictureinpicture poster="images/police-museum.png" controls controlsList="nodownload noremoteplayback" oncontextmenu="return false">
+    <!-- Walkthrough video: Adaptive Mode in motion. Autoplays and loops, no controls, like a moving image. -->
+    <section class="davidson-video-full container reveal-fade">
+      <video class="case-video" id="policeVideo" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="images/police-museum.png" oncontextmenu="return false">
         <source src="images/VAN.mp4" type="video/mp4">
       </video>
     </section>
 
-    <section class="case-section container reveal-fade" style="border-top: none; padding-top: 0;">
-      <h2>Project Overview</h2>
-      <p class="lede">The Vancouver Police Museum's static exhibits made it hard for visitors with different backgrounds and accessibility needs to stay engaged. I led the UX process, from research through prototyping, to design Adaptive Mode: a guided, accessible experience built with museum stakeholders and ready for implementation once the museum's nonprofit budget allows.</p>
-      <div class="case-columns" style="margin-top: 8px;">
+    <section class="case-section container reveal-fade">
+      <div class="davidson-intro-grid">
         <div>
-          <p><strong style="color: var(--color-text);">Problem</strong><br>Static exhibits limited engagement, accessibility, and clarity for a diverse range of visitors.</p>
+          <h2>A museum that meets every visitor</h2>
         </div>
-        <div>
-          <p><strong style="color: var(--color-text);">Outcome</strong><br>A guided, customizable interaction model that makes exhibits more accessible.</p>
+        <div class="davidson-intro-body">
+          <p>Static exhibits limited engagement, accessibility, and clarity for a diverse range of visitors — that was the problem to solve.</p>
+          <p>The answer is a guided, customizable interaction model that makes exhibits more accessible, so every visitor can explore with confidence.</p>
         </div>
       </div>
     </section>
 
     <section class="case-section container reveal-fade">
-      <h2>My Role</h2>
-      <p class="lede">I led the UX process end to end, working directly with museum stakeholders.</p>
-      <ul class="case-list">
-        <li><strong>Research:</strong> Ran the field, external, and ethnographic studies behind the project.</li>
-        <li><strong>Journey mapping:</strong> Synthesized research into maps that surfaced where visitors disengaged.</li>
-        <li><strong>Storyboarding:</strong> Explored concepts and landed on Adaptive Mode as the strongest direction.</li>
-        <li><strong>Interaction design:</strong> Designed the flows and interaction model, applying WCAG and the POUR framework.</li>
-        <li><strong>Prototyping:</strong> Built high-fidelity prototypes to test and communicate the experience.</li>
-        <li><strong>Stakeholder collaboration:</strong> Grounded the design in what the museum could support, and delivered guidelines so the team can implement it without me.</li>
-      </ul>
+      <div class="davidson-intro-grid">
+        <div>
+          <h2>What I worked on</h2>
+        </div>
+        <div class="davidson-intro-body">
+          <ul class="case-list">
+            <li><strong>Research:</strong> Ran the field, external, and ethnographic studies behind the project.</li>
+            <li><strong>Journey mapping:</strong> Synthesized research into maps that surfaced where visitors disengaged.</li>
+            <li><strong>Storyboarding:</strong> Explored concepts and landed on Adaptive Mode as the strongest direction.</li>
+            <li><strong>Interaction design:</strong> Designed the flows and interaction model, applying WCAG and the POUR framework.</li>
+            <li><strong>Prototyping:</strong> Built high-fidelity prototypes to test and communicate the experience.</li>
+            <li><strong>Stakeholder collaboration:</strong> Grounded the design in what the museum could support, and delivered guidelines so the team can implement it without me.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <figure class="case-media-block container reveal-fade">
@@ -100,7 +160,7 @@
     </figure>
 
     <section class="case-section container reveal-fade">
-      <h2>Research &amp; Process</h2>
+      <h2>Watching how people actually move through it</h2>
       <p class="lede">I combined observation and qualitative methods to understand the visitor experience and pinpoint friction points.</p>
       <ul class="case-list">
         <li><strong>External observations:</strong> Watched how visitors interacted with exhibits, including where they lingered, skipped past content, or looked confused.</li>
@@ -129,8 +189,8 @@
     </figure>
 
     <section class="case-section container reveal-fade">
-      <h2>Design Scope</h2>
-      <p class="lede">How might we make the museum's content more accessible, so every visitor can explore with confidence?</p>
+      <h2>The question we kept asking</h2>
+      <p class="lede">How might we make the museum&rsquo;s content more accessible, so every visitor can explore with confidence?</p>
       <p><strong style="color: var(--color-text);">The focus: accessibility</strong></p>
       <p>I designed Adaptive Mode around WCAG standards and the POUR framework. High-contrast mode, multilingual and audio-supported content, and adjustable text sizes let visitors customize the experience. Large touch targets and plain-language content keep navigation simple, and the system works with assistive technologies and adapts across devices.</p>
     </section>
@@ -146,13 +206,13 @@
     </figure>
 
     <section class="case-section container reveal-fade">
-      <h2>Result</h2>
+      <h2>Ready when the museum is</h2>
       <p class="lede">Adaptive Mode gives visitors a guided, accessible way to explore the museum at their own pace, with a modular structure built to support future content updates. I delivered high-fidelity mockups, design guidelines, and scenario-based walkthroughs so the museum can implement the system when its budget allows, without needing me involved.</p>
-      <p>The project is grounded in real research and real stakeholder input, and it's ready to move forward.</p>
+      <p>The project is grounded in real research and real stakeholder input, and it&rsquo;s ready to move forward.</p>
     </section>
 
     <section class="case-section container reveal-fade">
-      <h2>Key Learnings</h2>
+      <h2>What I took with me</h2>
       <ul class="case-list">
         <li><strong>Data-driven decisions:</strong> Research validated every design choice, not assumptions.</li>
         <li><strong>Balancing ambition and feasibility:</strong> Even conceptual work needs a realistic foundation.</li>
@@ -179,5 +239,20 @@
   </main>
 
   <script src="js/script.js"></script>
+  <script>
+    // This page only: the header text is white while it sits over the dark logo hero,
+    // then switches back to dark once you scroll past it.
+    (function () {
+      var header = document.querySelector('.site-header');
+      var hero = document.getElementById('policeHero');
+      if (!header || !hero) return;
+      function update() {
+        header.classList.toggle('is-over-dark', window.scrollY < hero.offsetHeight - 110);
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
 </html>

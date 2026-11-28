@@ -388,7 +388,7 @@ body.menu-open {
 }
 
 .project-copy p {
-  font-size: 18px;
+  font-size: 20px;
   color: var(--color-text-secondary);
   line-height: 1.65;
   max-width: 46ch;
@@ -541,7 +541,7 @@ body.menu-open {
 }
 
 .about-body p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.6;
   color: var(--color-text);
 }
@@ -678,7 +678,7 @@ body.menu-open {
   }
 
   .about-body p {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .experience {
