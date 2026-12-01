@@ -37,11 +37,11 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       pointer-events: none;
       display: block;
     }
-    @media (max-width: 768px) { .davidson-hero { min-height: 55vh; } }
+    @media (max-width: 768px) { .davidson-hero { min-height: 55vh; } .davidson-hero video { object-fit: contain; } }
     .site-header.is-over-dark .logo,
     .site-header.is-over-dark .nav-link { color: #fff; transition: color 0.3s ease; }
     .site-header.is-over-dark .nav-toggle span { background: #fff; }
@@ -75,7 +75,8 @@
     .img-placeholder--tall { aspect-ratio: 4 / 5; }
     .img-placeholder--wide { aspect-ratio: 16 / 9; margin-top: 24px; }
     .wireflow-img { width: 100%; border-radius: 14px; display: block; margin-top: 24px; }
-    .mockup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; }
+    .mockup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+    .mockup-img { width: 100%; height: auto; display: block; border-radius: 14px; }
     @media (max-width: 768px) { .mockup-grid { grid-template-columns: repeat(2, 1fr); } }
     .wireflow-caption { margin-top: 12px; }
     /* Full-width page slider: each slide is 85% wide so a little of the next one peeks in. */
@@ -171,9 +172,9 @@
       <h2>Starting on paper</h2>
       <p class="lede">Before anything was built, every page started as a quick paper sketch. These low-fidelity mockups helped me work out the structure before the design system took over.</p>
       <div class="mockup-grid">
-        <div class="img-placeholder img-placeholder--tall">image 1</div>
-        <div class="img-placeholder img-placeholder--tall">image 2</div>
-        <div class="img-placeholder img-placeholder--tall">image 3</div>
+        <img class="mockup-img" src="images/davidson-mockup-industry-standard.jpg" alt="Paper sketch of the Davidson industry page standard layout">
+        <img class="mockup-img" src="images/davidson-mockup-services-landing.jpg" alt="Paper sketch of the Davidson services landing page">
+        <img class="mockup-img" src="images/davidson-mockup-industry-landing.jpg" alt="Paper sketch of the Davidson industry landing page">
         <div class="img-placeholder img-placeholder--tall">image 4</div>
       </div>
       <img class="wireflow-img" src="images/davidson-wireflow.jpg" alt="User flow mapping out the Davidson contact form">
